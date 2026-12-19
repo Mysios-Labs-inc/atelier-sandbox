@@ -5,3 +5,15 @@ import { slug } from "../src/slug.js";
 test("joins words with a dash", () => {
   assert.equal(slug("Hello World"), "hello-world");
 });
+
+test("collapses a run of punctuation and spaces into one dash", () => {
+  assert.equal(slug("Hello,  World!"), "hello-world");
+});
+
+test("trims leading and trailing separators", () => {
+  assert.equal(slug("  --Hi there!!  "), "hi-there");
+});
+
+test("returns an empty slug for all-punctuation input", () => {
+  assert.equal(slug("!!!"), "");
+});
