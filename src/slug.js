@@ -21,3 +21,11 @@ export function slug(title, { maxLength } = {}) {
   const lastDash = full.lastIndexOf("-", maxLength);
   return full.slice(0, lastDash === -1 ? maxLength : lastDash);
 }
+
+/**
+ * Slugs each part with slug(), drops parts that slug to '' and joins the rest with a dash. No parts, or only empty
+ * parts, gives ''.
+ */
+export function slugJoin(...parts) {
+  return parts.map((part) => slug(part)).filter(Boolean).join("-");
+}
