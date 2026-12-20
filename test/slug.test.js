@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { slug } from "../src/slug.js";
+import { slug, slugJoin } from "../src/slug.js";
 
 test("joins words with a dash", () => {
   assert.equal(slug("Hello World"), "hello-world");
@@ -74,4 +74,17 @@ test("throws a RangeError for a maxLength that is not a positive integer", () =>
   for (const maxLength of [0, -1, 2.5, NaN, Infinity, "5", null]) {
     assert.throws(() => slug("Hello World", { maxLength }), RangeError);
   }
+});
+
+test("slugJoin drops parts that slug to an empty string", () => {
+  assert.equal(slugJoin("Hello", "", "!!!", "World"), "hello-world");
+});
+
+test("slugJoin transliterates unicode parts", () => {
+  assert.equal(slugJoin("Café", "Straße"), "cafe-strasse");
+});
+
+test("slugJoin gives an empty string when every part is empty", () => {
+  assert.equal(slugJoin("", "!!!"), "");
+  assert.equal(slugJoin(), "");
 });
