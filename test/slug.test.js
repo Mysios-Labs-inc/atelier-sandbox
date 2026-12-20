@@ -39,3 +39,9 @@ test("returns the slug unchanged when it fits maxLength exactly or is shorter", 
   assert.equal(slug("Hello World", { maxLength: 11 }), "hello-world");
   assert.equal(slug("Hello World", { maxLength: 50 }), "hello-world");
 });
+
+test("throws a RangeError for a maxLength that is not a positive integer", () => {
+  for (const maxLength of [0, -1, 2.5, NaN, Infinity, "5", null]) {
+    assert.throws(() => slug("Hello World", { maxLength }), RangeError);
+  }
+});

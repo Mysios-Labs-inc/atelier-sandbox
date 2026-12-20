@@ -13,4 +13,4 @@ slug("The quick brown fox jumps", { maxLength: 15 });   // "the-quick-brown"
 ```
 
 `maxLength` is optional. A slug longer than it is cut at the last word that fits; a single word longer than it
-is cut at `maxLength` characters.
+is cut at `maxLength` characters. A `maxLength` that is not a positive integer throws a `RangeError`.
