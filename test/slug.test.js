@@ -22,3 +22,20 @@ test("turns accented letters into their plain letter", () => {
   assert.equal(slug("Café Olé"), "cafe-ole");
   assert.equal(slug("Ñandú Über"), "nandu-uber");
 });
+
+test("cuts a long slug at the last word that fits maxLength", () => {
+  assert.equal(slug("The quick brown fox jumps", { maxLength: 15 }), "the-quick-brown");
+});
+
+test("hard-cuts a single word longer than maxLength", () => {
+  assert.equal(slug("Supercalifragilistic", { maxLength: 5 }), "super");
+});
+
+test("never ends with a dash when the cut falls after a word", () => {
+  assert.equal(slug("ab cd", { maxLength: 3 }), "ab");
+});
+
+test("returns the slug unchanged when it fits maxLength exactly or is shorter", () => {
+  assert.equal(slug("Hello World", { maxLength: 11 }), "hello-world");
+  assert.equal(slug("Hello World", { maxLength: 50 }), "hello-world");
+});
