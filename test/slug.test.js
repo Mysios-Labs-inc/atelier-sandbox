@@ -17,3 +17,8 @@ test("trims leading and trailing separators", () => {
 test("returns an empty slug for all-punctuation input", () => {
   assert.equal(slug("!!!"), "");
 });
+
+test("turns accented letters into their plain letter", () => {
+  assert.equal(slug("Café Olé"), "cafe-ole");
+  assert.equal(slug("Ñandú Über"), "nandu-uber");
+});
